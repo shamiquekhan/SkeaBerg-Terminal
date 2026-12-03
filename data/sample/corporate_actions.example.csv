@@ -1,0 +1,4 @@
+symbol,ex_date,action_type,ratio,amount,source,source_ref
+RELIANCE,2025-10-28,split,2.0,,EXAMPLE_NOT_REAL,docs/sample
+INFY,2025-06-14,bonus,1.5,,EXAMPLE_NOT_REAL,docs/sample
+TCS,2025-07-18,dividend,,11.0,EXAMPLE_NOT_REAL,docs/sample

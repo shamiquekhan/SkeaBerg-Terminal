@@ -1,0 +1,44 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        INSTALL_FINBERT: ${INSTALL_FINBERT:-true}
+        PRELOAD_FINBERT: ${PRELOAD_FINBERT:-false}
+    environment:
+      SKEABERG_PROVIDER: ${SKEABERG_PROVIDER:-nse_bhavcopy}
+      SKEABERG_LIVE_PROVIDER: ${SKEABERG_LIVE_PROVIDER:-yfinance}
+      SKEABERG_SENTIMENT_SCORER: ${SKEABERG_SENTIMENT_SCORER:-lexicon}
+      SKEABERG_API_HOST: 0.0.0.0
+      SKEABERG_API_PORT: "8000"
+      SKEABERG_API_KEY: ${SKEABERG_API_KEY:-}
+      SKEABERG_RATE_LIMIT_PER_MINUTE: ${SKEABERG_RATE_LIMIT_PER_MINUTE:-120}
+      SKEABERG_LOG_FILE: /app/logs/skeaberg-audit.jsonl
+      SKEABERG_LOG_JSON: "true"
+      SKEABERG_BOOTSTRAP: ${SKEABERG_BOOTSTRAP:-false}
+      SKEABERG_BOOTSTRAP_YEARS: ${SKEABERG_BOOTSTRAP_YEARS:-2}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ${HF_CACHE:-./.cache/huggingface}:/root/.cache/huggingface
+    ports:
+      - "${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./apps/web
+    environment:
+      SKEABERG_API_URL: http://api:8000
+      SKEABERG_API_KEY: ${SKEABERG_API_KEY:-}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    restart: unless-stopped

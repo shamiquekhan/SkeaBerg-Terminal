@@ -1,0 +1,9 @@
+# RSS feeds ingested by scripts/ingest_news.py, one `publisher|url` per line.
+# These are public market-news feeds; respect each publisher's terms and do not
+# raise the request rate. Anything not matched to a ticker is still stored and
+# visible through /api/v1/news, but contributes to no sentiment score.
+Economic Times|https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms
+Business Standard|https://www.business-standard.com/rss/markets-106.rss
+# Aggregator query kept to a rolling week so the sentiment window has depth
+# beyond what a single publisher's current-items feed exposes.
+Google News|https://news.google.com/rss/search?q=NSE+stock+market+when:7d&hl=en-IN&gl=IN&ceid=IN:en

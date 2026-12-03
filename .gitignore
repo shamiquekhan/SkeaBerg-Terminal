@@ -1,0 +1,37 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Data and artifacts: reproducible, not committed
+data/raw/
+data/processed/
+artifacts/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.next-env.d.ts
+
+# Env
+.env
+.env.local
+.streamlit/secrets.toml
+# Local TLS certificates
+certs/
+# Runtime audit logs
+logs/
+# Hallmark render screenshots (regenerate with sloplint --render)
+.hallmark/shots/
+# Docker/pip caches
+.cache/
+
+# Vendored upstream repos: pinned by SHA in docs/adr/0001-reused-code.md
+third_party/
+
+# TypeScript build info
+*.tsbuildinfo

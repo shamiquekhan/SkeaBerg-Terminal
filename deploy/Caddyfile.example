@@ -1,0 +1,29 @@
+# Example TLS reverse proxy. Caddy obtains and renews certificates
+# automatically for a public hostname. Replace skeaberg.example.com.
+#
+#   caddy run --config deploy/Caddyfile.example
+#
+# The web service proxies /api/backend/* to the API, so the browser only needs
+# to reach the web host. If you also expose the API directly, protect it with
+# SKEABERG_API_KEY.
+
+skeaberg.example.com {
+    encode gzip
+
+    # Optional direct API surface (clients set X-API-Key).
+    handle /api/v1/* {
+        reverse_proxy api:8000
+    }
+
+    # The Next.js app and its server-side proxy.
+    handle {
+        reverse_proxy web:3000
+    }
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}

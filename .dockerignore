@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.hypothesis
+artifacts
+data/raw
+data/processed
+node_modules
+apps/web/.next
+certs
+.env
