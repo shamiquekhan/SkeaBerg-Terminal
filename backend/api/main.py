@@ -254,6 +254,31 @@ def regime_compare(symbol: str, n_states: int = Query(default=4, ge=2, le=6)) ->
     return envelope(evidence)
 
 
+@app.get("/api/v1/fundamentals/{symbol}/brief")
+def fundamental_brief(symbol: str, as_of: str | None = None) -> dict:
+    return _run("get_fundamental_brief", {"symbol": symbol, "as_of": as_of})
+
+
+@app.get("/api/v1/fundamentals/{symbol}/brief/pdf")
+def fundamental_brief_pdf(symbol: str, as_of: str | None = None) -> Response:
+    """Download the same cited brief as a PDF. No LLM prose is added."""
+    from backend.research.pdf import memo_to_pdf
+
+    payload = _run("get_fundamental_brief", {"symbol": symbol, "as_of": as_of})
+    pdf = memo_to_pdf(payload["data"]["markdown"])
+    filename = f"skeaberg-{symbol.upper()}-brief-{as_of or 'latest'}.pdf"
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@app.get("/api/v1/fundamentals/{symbol}")
+def fundamentals(symbol: str, as_of: str | None = None) -> dict:
+    return _run("get_fundamentals", {"symbol": symbol, "as_of": as_of})
+
+
 @app.get("/api/v1/research/memo/{symbol}")
 def memo(symbol: str, as_of: str | None = None) -> dict:
     return _run("get_research_memo", {"symbol": symbol, "as_of": as_of})

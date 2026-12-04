@@ -40,13 +40,19 @@ The cache is ephemeral on Community Cloud, so the first visit may show the
 
 ## Views
 
-Markets, Snapshot, Regime, News, Portfolio, Backtest, Memo.
+Markets, Snapshot, Research, Regime, News, Portfolio, Backtest, Memo.
 
 The Market view reads the local store; on a fresh cloud app it offers one
 explicit action to load history for the 53 instruments. No synthetic fallback.
-Snapshot fetches one symbol on demand. News offers an explicit "Fetch configured
-feeds" action. Portfolio starts from an editable sample holdings CSV; all prices
-are real.
+Snapshot fetches one symbol on demand. Research renders the cited Infosys brief
+from the same fundamentals service as the API and offers Markdown/PDF downloads;
+if no dataset is present it shows an explicit empty state, not a placeholder
+brief. News offers an explicit "Fetch configured feeds" action. Portfolio starts
+from an editable sample holdings CSV; all prices are real.
+
+On Streamlit Cloud the app copies `data/reference` and `data/fundamentals` into
+its writable data directory. The fundamentals dataset is static and committed;
+no SEC request is made while rendering a brief.
 
 ## FinBERT
 

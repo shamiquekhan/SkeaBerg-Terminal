@@ -6,7 +6,7 @@ number without units is not evidence.
 ## Conventions
 
 - **Currency:** INR unless stated.
-- **Frequency:** daily bars only in this build; no intraday.
+- **Frequency:** daily bars are stored; intraday bars are derived on request.
 - **Time:** stored timestamps are timezone-aware UTC; display is IST
   (`Asia/Kolkata`). Daily bars carry an exchange **trading date** (`datetime.date`),
   never a timezone-aware midnight.
@@ -58,6 +58,8 @@ always resolves to the same citation.
 | `SOURCE_DISAGREEMENT` | warning | providers disagree (reserved) |
 | `UNVERIFIED_TIMESTAMP` | critical | unsorted rows, tz-aware dates, or future dates |
 | `ESTIMATED` | warning | synthetic/estimated data |
+| `MISSING_FUNDAMENTAL` | warning | a required/reported field is absent; value is `null`, never zero |
+| `RESTATED` | warning | a period was restated; basis and filing date must travel with it |
 
 ## Instruments (`backend/data/universe.py`)
 
@@ -110,6 +112,32 @@ possibly delayed, and not exchange-grade.
 with `timestamp`, `open`, `high`, `low`, `close`, `volume`. Intraday bars are
 derived on request and are **not** written to the Parquet store.
 
+
+## Fundamentals (`data/fundamentals/<SYMBOL>.json`)
+
+Committed dataset, schema `fundamentals-v1`. Coverage is currently Infosys
+(`INFY`) only. The dataset is a list of periods, each with a source record and a
+map of facts.
+
+| Field | Meaning |
+|---|---|
+| `period_id` | fiscal label, e.g. `FY27Q2` |
+| `fiscal_year`, `fiscal_quarter` | Indian fiscal year and quarter |
+| `period_type` | `quarter` |
+| `start`, `end` | reporting-period boundaries |
+| `basis` | `consolidated` or `standalone` |
+| `accounting_standard` | e.g. `Ind AS` |
+| `restatement_status` | `original`, `comparative_as_reported` or `restated` |
+| `filed_at` | SEC filing date; the point-in-time availability key |
+| `source` | name, accession, filing/exhibit URLs, SHA-256, retrieval time, rights, limitations |
+| `facts` | metric key -> `value`, `unit`, `source_row`, `source_column`, `quality`, `limitations` |
+
+A fact value is `null` exactly when the filing column is blank, and then carries
+`MISSING_FUNDAMENTAL`. Derived metrics are not stored as facts; they are computed
+by `backend/fundamentals/registry.py` with a formula and input map.
+
+An `as_of` query returns periods whose `filed_at <= as_of`. See
+`docs/fundamentals.md` for the metric table and the brief contract.
 
 ## Corporate actions (`data/reference/corporate_actions.csv`)
 

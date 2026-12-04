@@ -32,6 +32,8 @@ QualityFlag = Literal[
     "SOURCE_DISAGREEMENT",
     "UNVERIFIED_TIMESTAMP",
     "ESTIMATED",
+    "MISSING_FUNDAMENTAL",
+    "RESTATED",
 ]
 
 EvidenceKind = Literal[
@@ -46,6 +48,8 @@ EvidenceKind = Literal[
     "backtest",
     "memo",
     "regime_comparison",
+    "fundamental",
+    "fundamental_brief",
 ]
 
 

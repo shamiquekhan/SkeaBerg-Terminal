@@ -43,6 +43,9 @@ except OSError:
     (DATA_DIR / "reference").mkdir(parents=True, exist_ok=True)
     for ref in (ROOT / "data" / "reference").glob("*"):
         shutil.copy2(ref, DATA_DIR / "reference" / ref.name)
+    fundamentals_src = ROOT / "data" / "fundamentals"
+    if fundamentals_src.exists():
+        shutil.copytree(fundamentals_src, DATA_DIR / "fundamentals", dirs_exist_ok=True)
 os.environ.setdefault("SKEABERG_DATA_DIR", str(DATA_DIR))
 
 st.set_page_config(
@@ -57,6 +60,7 @@ st.markdown(f"<style>{CSS}</style>", unsafe_allow_html=True)
 VIEWS = {
     "Markets": "markets",
     "Snapshot": "snapshot",
+    "Research": "research",
     "Regime": "regime",
     "News": "news",
     "Portfolio": "portfolio",
@@ -151,6 +155,26 @@ def memo(symbol: str):
     try:
         return call_tool("get_research_memo", {"symbol": symbol}, service())["data"], None
     except Exception as exc:  # noqa: BLE001
+        return None, str(exc)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fundamentals_coverage():
+    from backend.fundamentals.service import FundamentalsService
+
+    try:
+        return FundamentalsService().covered(), None
+    except Exception as exc:  # noqa: BLE001 - an invalid dataset is shown, not hidden
+        return [], str(exc)
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def fundamental_brief(symbol: str):
+    from backend.tools.catalog import call_tool
+
+    try:
+        return call_tool("get_fundamental_brief", {"symbol": symbol}, service())["data"], None
+    except Exception as exc:  # noqa: BLE001 - rendered as an empty/error state
         return None, str(exc)
 
 
@@ -1446,6 +1470,161 @@ def view_backtest() -> None:
     )
 
 
+def view_research() -> None:
+    covered, coverage_error = fundamentals_coverage()
+    if coverage_error:
+        st.markdown(
+            view_head(
+                "Research",
+                "Traceable company fundamentals and a cited brief.",
+                ["Coverage unavailable"],
+            ),
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            f'<div class="sk-error">{esc(coverage_error)}</div>', unsafe_allow_html=True
+        )
+        return
+    if not covered:
+        st.markdown(
+            view_head(
+                "Research",
+                "Traceable company fundamentals and a cited brief.",
+                ["Coverage 0"],
+            ),
+            unsafe_allow_html=True,
+        )
+        empty_state(
+            "No fundamentals dataset",
+            "The terminal has market data but no company fundamentals. Add a permitted "
+            "dataset under data/fundamentals/ and a source entry before expecting a brief.",
+            "See docs/fundamentals.md",
+        )
+        return
+
+    options = {row["symbol"]: row for row in covered}
+    default = st.query_params.get("symbol", next(iter(options)))
+    if default not in options:
+        default = next(iter(options))
+    symbol = st.selectbox(
+        "Company",
+        list(options),
+        index=list(options).index(default),
+        format_func=lambda key: f"{key} — {options[key]['company']}",
+    )
+    if st.query_params.get("symbol") != symbol:
+        st.query_params["symbol"] = symbol
+
+    data, error = fundamental_brief(symbol)
+    if error or not data:
+        st.markdown(
+            f'<div class="sk-error">{esc(error or "No research brief")}</div>',
+            unsafe_allow_html=True,
+        )
+        return
+
+    latest = data.get("latest") or {}
+    st.markdown(
+        view_head(
+            f"{symbol} research brief",
+            f"{data.get('company', '')}. Four reported quarters, consolidated Ind AS, cited to the filing.",
+            [
+                f"Latest ingested {data.get('latest_label', '')}",
+                f"{data.get('basis', '')} · {data.get('accounting_standard', '')}",
+                f"Filed {date_text(latest.get('filed_at'))}",
+            ],
+        ),
+        unsafe_allow_html=True,
+    )
+
+    left, right, _ = st.columns([1, 1, 3])
+    left.download_button(
+        "Download markdown",
+        data.get("markdown", ""),
+        file_name=f"{symbol}-research-brief-{data.get('as_of')}.md",
+    )
+    try:
+        from backend.research.pdf import memo_to_pdf
+
+        pdf = memo_to_pdf(data.get("markdown", ""))
+        right.download_button(
+            "Download PDF",
+            pdf,
+            file_name=f"{symbol}-research-brief-{data.get('as_of')}.pdf",
+            mime="application/pdf",
+        )
+    except Exception as exc:  # noqa: BLE001
+        right.caption(f"PDF unavailable: {exc}")
+
+    items = [
+        (
+            "Revenue",
+            f"₹{num(latest.get('revenue_from_operations'), 0)} cr",
+            f"{pct(latest.get('revenue_yoy'))} YoY",
+            tone(latest.get("revenue_yoy")),
+        ),
+        (
+            "EBITDA margin",
+            pct_abs(latest.get("ebitda_margin")),
+            f"₹{num(latest.get('ebitda'), 0)} cr EBITDA",
+            "",
+        ),
+        (
+            "Net profit",
+            f"₹{num(latest.get('profit_for_period'), 0)} cr",
+            f"{pct(latest.get('net_profit_yoy'))} YoY",
+            tone(latest.get("net_profit_yoy")),
+        ),
+        (
+            "Basic EPS",
+            f"₹{num(latest.get('basic_eps'), 2)}",
+            f"{pct(latest.get('eps_yoy'))} YoY",
+            tone(latest.get("eps_yoy")),
+        ),
+    ]
+    st.markdown(readings(items), unsafe_allow_html=True)
+
+    body, rail = st.columns([1.5, 1], gap="large")
+    with body:
+        st.markdown(
+            section_head("Brief", "Deterministic template. Every numeric claim carries an evidence id."),
+            unsafe_allow_html=True,
+        )
+        with st.container(key="research-doc"):
+            st.markdown(data.get("markdown", ""))
+    with rail:
+        st.markdown(
+            '<aside class="sk-memo-rail">'
+            "<h2>Evidence at a glance</h2>"
+            f'<div class="sk-rail-row"><span>Company</span><span>{esc(data.get("company"))}</span></div>'
+            f'<div class="sk-rail-row"><span>Latest period</span><span>{esc(data.get("latest_label"))}</span></div>'
+            f'<div class="sk-rail-row"><span>Filed</span><span>{date_text(latest.get("filed_at"))}</span></div>'
+            f'<div class="sk-rail-row"><span>Basis</span><span>{esc(data.get("basis"))}</span></div>'
+            f'<div class="sk-rail-row"><span>Evidence records</span><span>{len(data.get("evidence_ids", []))}</span></div>'
+            '<div class="sk-rail-block"><h3>Limitations</h3>'
+            + "".join(f"<p>{esc(item)}</p>" for item in data.get("limitations", []))
+            + "</div>"
+            '<div class="sk-rail-block"><h3>Sources</h3>'
+            + "".join(
+                f'<p><a href="{esc(source.get("url"))}" target="_blank" rel="noopener">'
+                f'{esc(source.get("period_id"))}</a> · filed {date_text(source.get("filed_at"))}</p>'
+                for source in data.get("sources", [])
+            )
+            + "</div></aside>",
+            unsafe_allow_html=True,
+        )
+
+    with st.expander("Evidence records, formulas and filing metadata"):
+        st.write(
+            {
+                "evidence_ids": data.get("evidence_ids", []),
+                "latest": latest,
+                "metric_definitions": data.get("metric_definitions", {}),
+                "sources": data.get("sources", []),
+            }
+        )
+
+
 def view_memo() -> None:
     symbol, _ = symbol_picker()
     data, error = memo(symbol)
@@ -1571,6 +1750,7 @@ def main() -> None:
     render = {
         "markets": view_markets,
         "snapshot": view_snapshot,
+        "research": view_research,
         "regime": view_regime,
         "news": view_news,
         "portfolio": view_portfolio,

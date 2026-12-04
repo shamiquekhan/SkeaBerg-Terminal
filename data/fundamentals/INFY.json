@@ -1,0 +1,2129 @@
+{
+  "schema_version": "fundamentals-v1",
+  "symbol": "INFY",
+  "company": "Infosys Limited",
+  "cik": "0001067491",
+  "currency": "INR",
+  "scale": "crore",
+  "basis": "consolidated",
+  "accounting_standard": "Ind AS",
+  "source_name": "SEC EDGAR Form 6-K",
+  "source_rights": "Public SEC filing record; SEC access is public. The company-authored exhibit content may carry its own terms; review before redistribution.",
+  "generated_at": "2026-12-04T06:50:18.874582+00:00",
+  "periods": [
+    {
+      "period_id": "FY25Q3",
+      "fiscal_year": 2025,
+      "fiscal_quarter": 3,
+      "period_type": "quarter",
+      "start": "2024-10-01",
+      "end": "2024-12-31",
+      "basis": "consolidated",
+      "accounting_standard": "Ind AS",
+      "restatement_status": "comparative_as_reported",
+      "filed_at": "2026-01-20",
+      "source": {
+        "name": "SEC EDGAR Form 6-K, Exhibit 99.10 (Ind AS consolidated)",
+        "accession": "0001067491-26-000004",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000004/",
+        "exhibit_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000004/exv99w10.htm",
+        "exhibit_sha256": "dc63edad309cbd640c7b8f7edd1954d6f968ada79a0b26b5bb8544ea0042b520",
+        "retrieved_at": "2026-12-04T06:50:18.874582+00:00",
+        "rights": "Public SEC filing record; SEC access is public. The company-authored exhibit content may carry its own terms; review before redistribution.",
+        "limitations": [
+          "SEC Form 6-K filing, not the NSE/BSE exchange filing; the exchange copy may differ or be published earlier",
+          "consolidated Ind AS statement; standalone results and segment detail are not included",
+          "figures are in INR crore as presented by the company; no rounding or currency conversion applied",
+          "reported figures include exceptional items where disclosed; no adjusted or pro-forma numbers are invented",
+          "comparative column re-reported in a later filing; the original prior-year filing date is not tracked in this slice"
+        ]
+      },
+      "facts": {
+        "revenue_from_operations": {
+          "metric": "revenue_from_operations",
+          "value": 41764.0,
+          "unit": "INR crore",
+          "source_row": "Revenue from operations",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_income": {
+          "metric": "other_income",
+          "value": 859.0,
+          "unit": "INR crore",
+          "source_row": "Other income, net",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_income": {
+          "metric": "total_income",
+          "value": 42623.0,
+          "unit": "INR crore",
+          "source_row": "Total income",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "employee_benefit_expenses": {
+          "metric": "employee_benefit_expenses",
+          "value": 21436.0,
+          "unit": "INR crore",
+          "source_row": "Employee benefit expenses",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_technical_subcontractors": {
+          "metric": "cost_of_technical_subcontractors",
+          "value": 3302.0,
+          "unit": "INR crore",
+          "source_row": "Cost of technical sub-contractors",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "travel_expenses": {
+          "metric": "travel_expenses",
+          "value": 439.0,
+          "unit": "INR crore",
+          "source_row": "Travel expenses",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_software_packages": {
+          "metric": "cost_of_software_packages",
+          "value": 4607.0,
+          "unit": "INR crore",
+          "source_row": "Cost of software packages and others",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "communication_expenses": {
+          "metric": "communication_expenses",
+          "value": 157.0,
+          "unit": "INR crore",
+          "source_row": "Communication expenses",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "consultancy_and_professional_charges": {
+          "metric": "consultancy_and_professional_charges",
+          "value": 459.0,
+          "unit": "INR crore",
+          "source_row": "Consultancy and professional charges",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "depreciation_and_amortization": {
+          "metric": "depreciation_and_amortization",
+          "value": 1203.0,
+          "unit": "INR crore",
+          "source_row": "Depreciation and amortization expenses",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "finance_cost": {
+          "metric": "finance_cost",
+          "value": 101.0,
+          "unit": "INR crore",
+          "source_row": "Finance cost",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_expenses": {
+          "metric": "other_expenses",
+          "value": 1249.0,
+          "unit": "INR crore",
+          "source_row": "Other expenses",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_expenses": {
+          "metric": "total_expenses",
+          "value": 32953.0,
+          "unit": "INR crore",
+          "source_row": "Total expenses",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_before_exceptional_item_and_tax": {
+          "metric": "profit_before_exceptional_item_and_tax",
+          "value": 9670.0,
+          "unit": "INR crore",
+          "source_row": "Profit before exceptional item and tax",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "exceptional_item": {
+          "metric": "exceptional_item",
+          "value": null,
+          "unit": "INR crore",
+          "source_row": "Impact of Labour Codes",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "MISSING_FUNDAMENTAL"
+          ],
+          "limitations": [
+            "row 'Impact of Labour Codes' was blank in the filing"
+          ]
+        },
+        "profit_before_tax": {
+          "metric": "profit_before_tax",
+          "value": 9670.0,
+          "unit": "INR crore",
+          "source_row": "Profit before tax",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "current_tax": {
+          "metric": "current_tax",
+          "value": 3202.0,
+          "unit": "INR crore",
+          "source_row": "Current tax",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "deferred_tax": {
+          "metric": "deferred_tax",
+          "value": -354.0,
+          "unit": "INR crore",
+          "source_row": "Deferred tax",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_for_period": {
+          "metric": "profit_for_period",
+          "value": 6822.0,
+          "unit": "INR crore",
+          "source_row": "Profit for the period",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "basic_eps": {
+          "metric": "basic_eps",
+          "value": 16.43,
+          "unit": "INR per share",
+          "source_row": "Basic ()",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "diluted_eps": {
+          "metric": "diluted_eps",
+          "value": 16.39,
+          "unit": "INR per share",
+          "source_row": "Diluted ()",
+          "source_column": "Three months ended December 31, 2024",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        }
+      },
+      "exceptional_item_note": null
+    },
+    {
+      "period_id": "FY25Q4",
+      "fiscal_year": 2025,
+      "fiscal_quarter": 4,
+      "period_type": "quarter",
+      "start": "2025-01-01",
+      "end": "2025-03-31",
+      "basis": "consolidated",
+      "accounting_standard": "Ind AS",
+      "restatement_status": "comparative_as_reported",
+      "filed_at": "2026-04-29",
+      "source": {
+        "name": "SEC EDGAR Form 6-K, Exhibit 99.10 (Ind AS consolidated)",
+        "accession": "0001067491-26-000018",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000018/",
+        "exhibit_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000018/exv99w10.htm",
+        "exhibit_sha256": "7dc0c306ec2d7e2cb665bfc53b146a2d6557feb770f8e8e76c5436a3d8820ac9",
+        "retrieved_at": "2026-12-04T06:50:18.874582+00:00",
+        "rights": "Public SEC filing record; SEC access is public. The company-authored exhibit content may carry its own terms; review before redistribution.",
+        "limitations": [
+          "SEC Form 6-K filing, not the NSE/BSE exchange filing; the exchange copy may differ or be published earlier",
+          "consolidated Ind AS statement; standalone results and segment detail are not included",
+          "figures are in INR crore as presented by the company; no rounding or currency conversion applied",
+          "reported figures include exceptional items where disclosed; no adjusted or pro-forma numbers are invented",
+          "comparative column re-reported in a later filing; the original prior-year filing date is not tracked in this slice"
+        ]
+      },
+      "facts": {
+        "revenue_from_operations": {
+          "metric": "revenue_from_operations",
+          "value": 40925.0,
+          "unit": "INR crore",
+          "source_row": "Revenue from operations",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_income": {
+          "metric": "other_income",
+          "value": 1190.0,
+          "unit": "INR crore",
+          "source_row": "Other income, net",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_income": {
+          "metric": "total_income",
+          "value": 42115.0,
+          "unit": "INR crore",
+          "source_row": "Total income",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "employee_benefit_expenses": {
+          "metric": "employee_benefit_expenses",
+          "value": 22015.0,
+          "unit": "INR crore",
+          "source_row": "Employee benefit expenses",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_technical_subcontractors": {
+          "metric": "cost_of_technical_subcontractors",
+          "value": 3276.0,
+          "unit": "INR crore",
+          "source_row": "Cost of technical sub-contractors",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "travel_expenses": {
+          "metric": "travel_expenses",
+          "value": 520.0,
+          "unit": "INR crore",
+          "source_row": "Travel expenses",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_software_packages": {
+          "metric": "cost_of_software_packages",
+          "value": 3899.0,
+          "unit": "INR crore",
+          "source_row": "Cost of software packages and others",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "communication_expenses": {
+          "metric": "communication_expenses",
+          "value": 147.0,
+          "unit": "INR crore",
+          "source_row": "Communication expenses",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "consultancy_and_professional_charges": {
+          "metric": "consultancy_and_professional_charges",
+          "value": 301.0,
+          "unit": "INR crore",
+          "source_row": "Consultancy and professional charges",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "depreciation_and_amortization": {
+          "metric": "depreciation_and_amortization",
+          "value": 1299.0,
+          "unit": "INR crore",
+          "source_row": "Depreciation and amortization expenses",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "finance_cost": {
+          "metric": "finance_cost",
+          "value": 102.0,
+          "unit": "INR crore",
+          "source_row": "Finance cost",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_expenses": {
+          "metric": "other_expenses",
+          "value": 893.0,
+          "unit": "INR crore",
+          "source_row": "Other expenses",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_expenses": {
+          "metric": "total_expenses",
+          "value": 32452.0,
+          "unit": "INR crore",
+          "source_row": "Total expenses",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_before_exceptional_item_and_tax": {
+          "metric": "profit_before_exceptional_item_and_tax",
+          "value": 9663.0,
+          "unit": "INR crore",
+          "source_row": "Profit before exceptional item and tax",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "exceptional_item": {
+          "metric": "exceptional_item",
+          "value": null,
+          "unit": "INR crore",
+          "source_row": "Impact of Labour Codes",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "MISSING_FUNDAMENTAL"
+          ],
+          "limitations": [
+            "row 'Impact of Labour Codes' was blank in the filing"
+          ]
+        },
+        "profit_before_tax": {
+          "metric": "profit_before_tax",
+          "value": 9663.0,
+          "unit": "INR crore",
+          "source_row": "Profit before tax",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "current_tax": {
+          "metric": "current_tax",
+          "value": 2784.0,
+          "unit": "INR crore",
+          "source_row": "Current tax",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "deferred_tax": {
+          "metric": "deferred_tax",
+          "value": -159.0,
+          "unit": "INR crore",
+          "source_row": "Deferred tax",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_for_period": {
+          "metric": "profit_for_period",
+          "value": 7038.0,
+          "unit": "INR crore",
+          "source_row": "Profit for the period",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "basic_eps": {
+          "metric": "basic_eps",
+          "value": 16.98,
+          "unit": "INR per share",
+          "source_row": "Basic ()",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "diluted_eps": {
+          "metric": "diluted_eps",
+          "value": 16.94,
+          "unit": "INR per share",
+          "source_row": "Diluted ()",
+          "source_column": "Three months ended March 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        }
+      },
+      "exceptional_item_note": null
+    },
+    {
+      "period_id": "FY26Q1",
+      "fiscal_year": 2026,
+      "fiscal_quarter": 1,
+      "period_type": "quarter",
+      "start": "2025-04-01",
+      "end": "2025-06-30",
+      "basis": "consolidated",
+      "accounting_standard": "Ind AS",
+      "restatement_status": "comparative_as_reported",
+      "filed_at": "2026-07-28",
+      "source": {
+        "name": "SEC EDGAR Form 6-K, Exhibit 99.10 (Ind AS consolidated)",
+        "accession": "0001067491-26-000038",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000038/",
+        "exhibit_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000038/exv99w10.htm",
+        "exhibit_sha256": "d6631425f1b91939724161c4e93b086f5fc758a8b860f2e57ac931ed6aba1ed4",
+        "retrieved_at": "2026-12-04T06:50:18.874582+00:00",
+        "rights": "Public SEC filing record; SEC access is public. The company-authored exhibit content may carry its own terms; review before redistribution.",
+        "limitations": [
+          "SEC Form 6-K filing, not the NSE/BSE exchange filing; the exchange copy may differ or be published earlier",
+          "consolidated Ind AS statement; standalone results and segment detail are not included",
+          "figures are in INR crore as presented by the company; no rounding or currency conversion applied",
+          "reported figures include exceptional items where disclosed; no adjusted or pro-forma numbers are invented",
+          "comparative column re-reported in a later filing; the original prior-year filing date is not tracked in this slice"
+        ]
+      },
+      "facts": {
+        "revenue_from_operations": {
+          "metric": "revenue_from_operations",
+          "value": 42279.0,
+          "unit": "INR crore",
+          "source_row": "Revenue from operations",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_income": {
+          "metric": "other_income",
+          "value": 1042.0,
+          "unit": "INR crore",
+          "source_row": "Other income, net",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_income": {
+          "metric": "total_income",
+          "value": 43321.0,
+          "unit": "INR crore",
+          "source_row": "Total income",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "employee_benefit_expenses": {
+          "metric": "employee_benefit_expenses",
+          "value": 22847.0,
+          "unit": "INR crore",
+          "source_row": "Employee benefit expenses",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_technical_subcontractors": {
+          "metric": "cost_of_technical_subcontractors",
+          "value": 3497.0,
+          "unit": "INR crore",
+          "source_row": "Cost of technical sub-contractors",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "travel_expenses": {
+          "metric": "travel_expenses",
+          "value": 516.0,
+          "unit": "INR crore",
+          "source_row": "Travel expenses",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_software_packages": {
+          "metric": "cost_of_software_packages",
+          "value": 3746.0,
+          "unit": "INR crore",
+          "source_row": "Cost of software packages and others",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "communication_expenses": {
+          "metric": "communication_expenses",
+          "value": 144.0,
+          "unit": "INR crore",
+          "source_row": "Communication expenses",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "consultancy_and_professional_charges": {
+          "metric": "consultancy_and_professional_charges",
+          "value": 464.0,
+          "unit": "INR crore",
+          "source_row": "Consultancy and professional charges",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "depreciation_and_amortization": {
+          "metric": "depreciation_and_amortization",
+          "value": 1140.0,
+          "unit": "INR crore",
+          "source_row": "Depreciation and amortization expenses",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "finance_cost": {
+          "metric": "finance_cost",
+          "value": 105.0,
+          "unit": "INR crore",
+          "source_row": "Finance cost",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_expenses": {
+          "metric": "other_expenses",
+          "value": 1122.0,
+          "unit": "INR crore",
+          "source_row": "Other expenses",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_expenses": {
+          "metric": "total_expenses",
+          "value": 33581.0,
+          "unit": "INR crore",
+          "source_row": "Total expenses",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_before_exceptional_item_and_tax": {
+          "metric": "profit_before_exceptional_item_and_tax",
+          "value": null,
+          "unit": "INR crore",
+          "source_row": "Profit before exceptional item and tax",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "MISSING_FUNDAMENTAL"
+          ],
+          "limitations": [
+            "row 'Profit before exceptional item and tax' was blank in the filing"
+          ]
+        },
+        "exceptional_item": {
+          "metric": "exceptional_item",
+          "value": null,
+          "unit": "INR crore",
+          "source_row": "Impact of Labour Codes",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "MISSING_FUNDAMENTAL"
+          ],
+          "limitations": [
+            "row 'Impact of Labour Codes' was blank in the filing"
+          ]
+        },
+        "profit_before_tax": {
+          "metric": "profit_before_tax",
+          "value": 9740.0,
+          "unit": "INR crore",
+          "source_row": "Profit before tax",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "current_tax": {
+          "metric": "current_tax",
+          "value": 3053.0,
+          "unit": "INR crore",
+          "source_row": "Current tax",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "deferred_tax": {
+          "metric": "deferred_tax",
+          "value": -237.0,
+          "unit": "INR crore",
+          "source_row": "Deferred tax",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_for_period": {
+          "metric": "profit_for_period",
+          "value": 6924.0,
+          "unit": "INR crore",
+          "source_row": "Profit for the period",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "basic_eps": {
+          "metric": "basic_eps",
+          "value": 16.7,
+          "unit": "INR per share",
+          "source_row": "Basic ()",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "diluted_eps": {
+          "metric": "diluted_eps",
+          "value": 16.68,
+          "unit": "INR per share",
+          "source_row": "Diluted ()",
+          "source_column": "Three months ended June 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        }
+      },
+      "exceptional_item_note": null
+    },
+    {
+      "period_id": "FY26Q2",
+      "fiscal_year": 2026,
+      "fiscal_quarter": 2,
+      "period_type": "quarter",
+      "start": "2025-07-01",
+      "end": "2025-09-30",
+      "basis": "consolidated",
+      "accounting_standard": "Ind AS",
+      "restatement_status": "comparative_as_reported",
+      "filed_at": "2026-10-28",
+      "source": {
+        "name": "SEC EDGAR Form 6-K, Exhibit 99.10 (Ind AS consolidated)",
+        "accession": "0001067491-26-000044",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000044/",
+        "exhibit_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000044/exv99w10.htm",
+        "exhibit_sha256": "68e807f44773dd807c3180092adf0b0684df6532a5093ad080c4b3844b945c1c",
+        "retrieved_at": "2026-12-04T06:50:18.874582+00:00",
+        "rights": "Public SEC filing record; SEC access is public. The company-authored exhibit content may carry its own terms; review before redistribution.",
+        "limitations": [
+          "SEC Form 6-K filing, not the NSE/BSE exchange filing; the exchange copy may differ or be published earlier",
+          "consolidated Ind AS statement; standalone results and segment detail are not included",
+          "figures are in INR crore as presented by the company; no rounding or currency conversion applied",
+          "reported figures include exceptional items where disclosed; no adjusted or pro-forma numbers are invented",
+          "comparative column re-reported in a later filing; the original prior-year filing date is not tracked in this slice"
+        ]
+      },
+      "facts": {
+        "revenue_from_operations": {
+          "metric": "revenue_from_operations",
+          "value": 44490.0,
+          "unit": "INR crore",
+          "source_row": "Revenue from operations",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_income": {
+          "metric": "other_income",
+          "value": 982.0,
+          "unit": "INR crore",
+          "source_row": "Other income, net",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_income": {
+          "metric": "total_income",
+          "value": 45472.0,
+          "unit": "INR crore",
+          "source_row": "Total income",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "employee_benefit_expenses": {
+          "metric": "employee_benefit_expenses",
+          "value": 23438.0,
+          "unit": "INR crore",
+          "source_row": "Employee benefit expenses",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_technical_subcontractors": {
+          "metric": "cost_of_technical_subcontractors",
+          "value": 3879.0,
+          "unit": "INR crore",
+          "source_row": "Cost of technical sub-contractors",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "travel_expenses": {
+          "metric": "travel_expenses",
+          "value": 539.0,
+          "unit": "INR crore",
+          "source_row": "Travel expenses",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_software_packages": {
+          "metric": "cost_of_software_packages",
+          "value": 4025.0,
+          "unit": "INR crore",
+          "source_row": "Cost of software packages and others",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "communication_expenses": {
+          "metric": "communication_expenses",
+          "value": 160.0,
+          "unit": "INR crore",
+          "source_row": "Communication expenses",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "consultancy_and_professional_charges": {
+          "metric": "consultancy_and_professional_charges",
+          "value": 480.0,
+          "unit": "INR crore",
+          "source_row": "Consultancy and professional charges",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "depreciation_and_amortization": {
+          "metric": "depreciation_and_amortization",
+          "value": 1182.0,
+          "unit": "INR crore",
+          "source_row": "Depreciation and amortization expenses",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "finance_cost": {
+          "metric": "finance_cost",
+          "value": 106.0,
+          "unit": "INR crore",
+          "source_row": "Finance cost",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_expenses": {
+          "metric": "other_expenses",
+          "value": 1434.0,
+          "unit": "INR crore",
+          "source_row": "Other expenses",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_expenses": {
+          "metric": "total_expenses",
+          "value": 35243.0,
+          "unit": "INR crore",
+          "source_row": "Total expenses",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_before_exceptional_item_and_tax": {
+          "metric": "profit_before_exceptional_item_and_tax",
+          "value": null,
+          "unit": "INR crore",
+          "source_row": "Profit before exceptional item and tax",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "MISSING_FUNDAMENTAL"
+          ],
+          "limitations": [
+            "row 'Profit before exceptional item and tax' was blank in the filing"
+          ]
+        },
+        "exceptional_item": {
+          "metric": "exceptional_item",
+          "value": null,
+          "unit": "INR crore",
+          "source_row": "Impact of Labour Codes",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "MISSING_FUNDAMENTAL"
+          ],
+          "limitations": [
+            "row 'Impact of Labour Codes' was blank in the filing"
+          ]
+        },
+        "profit_before_tax": {
+          "metric": "profit_before_tax",
+          "value": 10229.0,
+          "unit": "INR crore",
+          "source_row": "Profit before tax",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "current_tax": {
+          "metric": "current_tax",
+          "value": 3178.0,
+          "unit": "INR crore",
+          "source_row": "Current tax",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "deferred_tax": {
+          "metric": "deferred_tax",
+          "value": -324.0,
+          "unit": "INR crore",
+          "source_row": "Deferred tax",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_for_period": {
+          "metric": "profit_for_period",
+          "value": 7375.0,
+          "unit": "INR crore",
+          "source_row": "Profit for the period",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "basic_eps": {
+          "metric": "basic_eps",
+          "value": 17.76,
+          "unit": "INR per share",
+          "source_row": "Basic ()",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "diluted_eps": {
+          "metric": "diluted_eps",
+          "value": 17.74,
+          "unit": "INR per share",
+          "source_row": "Diluted ()",
+          "source_column": "Three months ended September 30, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        }
+      },
+      "exceptional_item_note": null
+    },
+    {
+      "period_id": "FY26Q3",
+      "fiscal_year": 2026,
+      "fiscal_quarter": 3,
+      "period_type": "quarter",
+      "start": "2025-10-01",
+      "end": "2025-12-31",
+      "basis": "consolidated",
+      "accounting_standard": "Ind AS",
+      "restatement_status": "original",
+      "filed_at": "2026-01-20",
+      "source": {
+        "name": "SEC EDGAR Form 6-K, Exhibit 99.10 (Ind AS consolidated)",
+        "accession": "0001067491-26-000004",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000004/",
+        "exhibit_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000004/exv99w10.htm",
+        "exhibit_sha256": "dc63edad309cbd640c7b8f7edd1954d6f968ada79a0b26b5bb8544ea0042b520",
+        "retrieved_at": "2026-12-04T06:50:18.874582+00:00",
+        "rights": "Public SEC filing record; SEC access is public. The company-authored exhibit content may carry its own terms; review before redistribution.",
+        "limitations": [
+          "SEC Form 6-K filing, not the NSE/BSE exchange filing; the exchange copy may differ or be published earlier",
+          "consolidated Ind AS statement; standalone results and segment detail are not included",
+          "figures are in INR crore as presented by the company; no rounding or currency conversion applied",
+          "reported figures include exceptional items where disclosed; no adjusted or pro-forma numbers are invented"
+        ]
+      },
+      "facts": {
+        "revenue_from_operations": {
+          "metric": "revenue_from_operations",
+          "value": 45479.0,
+          "unit": "INR crore",
+          "source_row": "Revenue from operations",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_income": {
+          "metric": "other_income",
+          "value": 1139.0,
+          "unit": "INR crore",
+          "source_row": "Other income, net",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_income": {
+          "metric": "total_income",
+          "value": 46618.0,
+          "unit": "INR crore",
+          "source_row": "Total income",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "employee_benefit_expenses": {
+          "metric": "employee_benefit_expenses",
+          "value": 24122.0,
+          "unit": "INR crore",
+          "source_row": "Employee benefit expenses",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_technical_subcontractors": {
+          "metric": "cost_of_technical_subcontractors",
+          "value": 4092.0,
+          "unit": "INR crore",
+          "source_row": "Cost of technical sub-contractors",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "travel_expenses": {
+          "metric": "travel_expenses",
+          "value": 510.0,
+          "unit": "INR crore",
+          "source_row": "Travel expenses",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_software_packages": {
+          "metric": "cost_of_software_packages",
+          "value": 3982.0,
+          "unit": "INR crore",
+          "source_row": "Cost of software packages and others",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "communication_expenses": {
+          "metric": "communication_expenses",
+          "value": 159.0,
+          "unit": "INR crore",
+          "source_row": "Communication expenses",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "consultancy_and_professional_charges": {
+          "metric": "consultancy_and_professional_charges",
+          "value": 486.0,
+          "unit": "INR crore",
+          "source_row": "Consultancy and professional charges",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "depreciation_and_amortization": {
+          "metric": "depreciation_and_amortization",
+          "value": 1155.0,
+          "unit": "INR crore",
+          "source_row": "Depreciation and amortization expenses",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "finance_cost": {
+          "metric": "finance_cost",
+          "value": 100.0,
+          "unit": "INR crore",
+          "source_row": "Finance cost",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_expenses": {
+          "metric": "other_expenses",
+          "value": 1494.0,
+          "unit": "INR crore",
+          "source_row": "Other expenses",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_expenses": {
+          "metric": "total_expenses",
+          "value": 36100.0,
+          "unit": "INR crore",
+          "source_row": "Total expenses",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_before_exceptional_item_and_tax": {
+          "metric": "profit_before_exceptional_item_and_tax",
+          "value": 10518.0,
+          "unit": "INR crore",
+          "source_row": "Profit before exceptional item and tax",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "exceptional_item": {
+          "metric": "exceptional_item",
+          "value": 1289.0,
+          "unit": "INR crore",
+          "source_row": "Impact of Labour Codes",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_before_tax": {
+          "metric": "profit_before_tax",
+          "value": 9229.0,
+          "unit": "INR crore",
+          "source_row": "Profit before tax",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "current_tax": {
+          "metric": "current_tax",
+          "value": 2871.0,
+          "unit": "INR crore",
+          "source_row": "Current tax",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "deferred_tax": {
+          "metric": "deferred_tax",
+          "value": -308.0,
+          "unit": "INR crore",
+          "source_row": "Deferred tax",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_for_period": {
+          "metric": "profit_for_period",
+          "value": 6666.0,
+          "unit": "INR crore",
+          "source_row": "Profit for the period",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "basic_eps": {
+          "metric": "basic_eps",
+          "value": 16.17,
+          "unit": "INR per share",
+          "source_row": "Basic ()",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "diluted_eps": {
+          "metric": "diluted_eps",
+          "value": 16.14,
+          "unit": "INR per share",
+          "source_row": "Diluted ()",
+          "source_column": "Three months ended December 31, 2025",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        }
+      },
+      "exceptional_item_note": "Reported profit before tax includes the Impact of Labour Codes of INR 1,289 crore in this period."
+    },
+    {
+      "period_id": "FY26Q4",
+      "fiscal_year": 2026,
+      "fiscal_quarter": 4,
+      "period_type": "quarter",
+      "start": "2026-01-01",
+      "end": "2026-03-31",
+      "basis": "consolidated",
+      "accounting_standard": "Ind AS",
+      "restatement_status": "original",
+      "filed_at": "2026-04-29",
+      "source": {
+        "name": "SEC EDGAR Form 6-K, Exhibit 99.10 (Ind AS consolidated)",
+        "accession": "0001067491-26-000018",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000018/",
+        "exhibit_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000018/exv99w10.htm",
+        "exhibit_sha256": "7dc0c306ec2d7e2cb665bfc53b146a2d6557feb770f8e8e76c5436a3d8820ac9",
+        "retrieved_at": "2026-12-04T06:50:18.874582+00:00",
+        "rights": "Public SEC filing record; SEC access is public. The company-authored exhibit content may carry its own terms; review before redistribution.",
+        "limitations": [
+          "SEC Form 6-K filing, not the NSE/BSE exchange filing; the exchange copy may differ or be published earlier",
+          "consolidated Ind AS statement; standalone results and segment detail are not included",
+          "figures are in INR crore as presented by the company; no rounding or currency conversion applied",
+          "reported figures include exceptional items where disclosed; no adjusted or pro-forma numbers are invented"
+        ]
+      },
+      "facts": {
+        "revenue_from_operations": {
+          "metric": "revenue_from_operations",
+          "value": 46402.0,
+          "unit": "INR crore",
+          "source_row": "Revenue from operations",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_income": {
+          "metric": "other_income",
+          "value": 1159.0,
+          "unit": "INR crore",
+          "source_row": "Other income, net",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_income": {
+          "metric": "total_income",
+          "value": 47561.0,
+          "unit": "INR crore",
+          "source_row": "Total income",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "employee_benefit_expenses": {
+          "metric": "employee_benefit_expenses",
+          "value": 24688.0,
+          "unit": "INR crore",
+          "source_row": "Employee benefit expenses",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_technical_subcontractors": {
+          "metric": "cost_of_technical_subcontractors",
+          "value": 3952.0,
+          "unit": "INR crore",
+          "source_row": "Cost of technical sub-contractors",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "travel_expenses": {
+          "metric": "travel_expenses",
+          "value": 532.0,
+          "unit": "INR crore",
+          "source_row": "Travel expenses",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_software_packages": {
+          "metric": "cost_of_software_packages",
+          "value": 3969.0,
+          "unit": "INR crore",
+          "source_row": "Cost of software packages and others",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "communication_expenses": {
+          "metric": "communication_expenses",
+          "value": 141.0,
+          "unit": "INR crore",
+          "source_row": "Communication expenses",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "consultancy_and_professional_charges": {
+          "metric": "consultancy_and_professional_charges",
+          "value": 661.0,
+          "unit": "INR crore",
+          "source_row": "Consultancy and professional charges",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "depreciation_and_amortization": {
+          "metric": "depreciation_and_amortization",
+          "value": 1424.0,
+          "unit": "INR crore",
+          "source_row": "Depreciation and amortization expenses",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "finance_cost": {
+          "metric": "finance_cost",
+          "value": 105.0,
+          "unit": "INR crore",
+          "source_row": "Finance cost",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_expenses": {
+          "metric": "other_expenses",
+          "value": 1292.0,
+          "unit": "INR crore",
+          "source_row": "Other expenses",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_expenses": {
+          "metric": "total_expenses",
+          "value": 36764.0,
+          "unit": "INR crore",
+          "source_row": "Total expenses",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_before_exceptional_item_and_tax": {
+          "metric": "profit_before_exceptional_item_and_tax",
+          "value": 10797.0,
+          "unit": "INR crore",
+          "source_row": "Profit before exceptional item and tax",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "exceptional_item": {
+          "metric": "exceptional_item",
+          "value": null,
+          "unit": "INR crore",
+          "source_row": "Impact of Labour Codes",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "MISSING_FUNDAMENTAL"
+          ],
+          "limitations": [
+            "row 'Impact of Labour Codes' was blank in the filing"
+          ]
+        },
+        "profit_before_tax": {
+          "metric": "profit_before_tax",
+          "value": 10797.0,
+          "unit": "INR crore",
+          "source_row": "Profit before tax",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "current_tax": {
+          "metric": "current_tax",
+          "value": 2664.0,
+          "unit": "INR crore",
+          "source_row": "Current tax",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "deferred_tax": {
+          "metric": "deferred_tax",
+          "value": -376.0,
+          "unit": "INR crore",
+          "source_row": "Deferred tax",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_for_period": {
+          "metric": "profit_for_period",
+          "value": 8509.0,
+          "unit": "INR crore",
+          "source_row": "Profit for the period",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "basic_eps": {
+          "metric": "basic_eps",
+          "value": 21.01,
+          "unit": "INR per share",
+          "source_row": "Basic ()",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "diluted_eps": {
+          "metric": "diluted_eps",
+          "value": 20.98,
+          "unit": "INR per share",
+          "source_row": "Diluted ()",
+          "source_column": "Three months ended March 31, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        }
+      },
+      "exceptional_item_note": null
+    },
+    {
+      "period_id": "FY27Q1",
+      "fiscal_year": 2027,
+      "fiscal_quarter": 1,
+      "period_type": "quarter",
+      "start": "2026-04-01",
+      "end": "2026-06-30",
+      "basis": "consolidated",
+      "accounting_standard": "Ind AS",
+      "restatement_status": "original",
+      "filed_at": "2026-07-28",
+      "source": {
+        "name": "SEC EDGAR Form 6-K, Exhibit 99.10 (Ind AS consolidated)",
+        "accession": "0001067491-26-000038",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000038/",
+        "exhibit_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000038/exv99w10.htm",
+        "exhibit_sha256": "d6631425f1b91939724161c4e93b086f5fc758a8b860f2e57ac931ed6aba1ed4",
+        "retrieved_at": "2026-12-04T06:50:18.874582+00:00",
+        "rights": "Public SEC filing record; SEC access is public. The company-authored exhibit content may carry its own terms; review before redistribution.",
+        "limitations": [
+          "SEC Form 6-K filing, not the NSE/BSE exchange filing; the exchange copy may differ or be published earlier",
+          "consolidated Ind AS statement; standalone results and segment detail are not included",
+          "figures are in INR crore as presented by the company; no rounding or currency conversion applied",
+          "reported figures include exceptional items where disclosed; no adjusted or pro-forma numbers are invented"
+        ]
+      },
+      "facts": {
+        "revenue_from_operations": {
+          "metric": "revenue_from_operations",
+          "value": 48211.0,
+          "unit": "INR crore",
+          "source_row": "Revenue from operations",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_income": {
+          "metric": "other_income",
+          "value": 984.0,
+          "unit": "INR crore",
+          "source_row": "Other income, net",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_income": {
+          "metric": "total_income",
+          "value": 49195.0,
+          "unit": "INR crore",
+          "source_row": "Total income",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "employee_benefit_expenses": {
+          "metric": "employee_benefit_expenses",
+          "value": 25287.0,
+          "unit": "INR crore",
+          "source_row": "Employee benefit expenses",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_technical_subcontractors": {
+          "metric": "cost_of_technical_subcontractors",
+          "value": 4181.0,
+          "unit": "INR crore",
+          "source_row": "Cost of technical sub-contractors",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "travel_expenses": {
+          "metric": "travel_expenses",
+          "value": 701.0,
+          "unit": "INR crore",
+          "source_row": "Travel expenses",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_software_packages": {
+          "metric": "cost_of_software_packages",
+          "value": 4421.0,
+          "unit": "INR crore",
+          "source_row": "Cost of software packages and others",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "communication_expenses": {
+          "metric": "communication_expenses",
+          "value": 150.0,
+          "unit": "INR crore",
+          "source_row": "Communication expenses",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "consultancy_and_professional_charges": {
+          "metric": "consultancy_and_professional_charges",
+          "value": 603.0,
+          "unit": "INR crore",
+          "source_row": "Consultancy and professional charges",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "depreciation_and_amortization": {
+          "metric": "depreciation_and_amortization",
+          "value": 1246.0,
+          "unit": "INR crore",
+          "source_row": "Depreciation and amortization expenses",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "finance_cost": {
+          "metric": "finance_cost",
+          "value": 119.0,
+          "unit": "INR crore",
+          "source_row": "Finance cost",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_expenses": {
+          "metric": "other_expenses",
+          "value": 1459.0,
+          "unit": "INR crore",
+          "source_row": "Other expenses",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_expenses": {
+          "metric": "total_expenses",
+          "value": 38167.0,
+          "unit": "INR crore",
+          "source_row": "Total expenses",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_before_exceptional_item_and_tax": {
+          "metric": "profit_before_exceptional_item_and_tax",
+          "value": null,
+          "unit": "INR crore",
+          "source_row": "Profit before exceptional item and tax",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "MISSING_FUNDAMENTAL"
+          ],
+          "limitations": [
+            "row 'Profit before exceptional item and tax' was blank in the filing"
+          ]
+        },
+        "exceptional_item": {
+          "metric": "exceptional_item",
+          "value": null,
+          "unit": "INR crore",
+          "source_row": "Impact of Labour Codes",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "MISSING_FUNDAMENTAL"
+          ],
+          "limitations": [
+            "row 'Impact of Labour Codes' was blank in the filing"
+          ]
+        },
+        "profit_before_tax": {
+          "metric": "profit_before_tax",
+          "value": 11028.0,
+          "unit": "INR crore",
+          "source_row": "Profit before tax",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "current_tax": {
+          "metric": "current_tax",
+          "value": 3356.0,
+          "unit": "INR crore",
+          "source_row": "Current tax",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "deferred_tax": {
+          "metric": "deferred_tax",
+          "value": -103.0,
+          "unit": "INR crore",
+          "source_row": "Deferred tax",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_for_period": {
+          "metric": "profit_for_period",
+          "value": 7775.0,
+          "unit": "INR crore",
+          "source_row": "Profit for the period",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "basic_eps": {
+          "metric": "basic_eps",
+          "value": 19.19,
+          "unit": "INR per share",
+          "source_row": "Basic ()",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "diluted_eps": {
+          "metric": "diluted_eps",
+          "value": 19.17,
+          "unit": "INR per share",
+          "source_row": "Diluted ()",
+          "source_column": "Three months ended June 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        }
+      },
+      "exceptional_item_note": null
+    },
+    {
+      "period_id": "FY27Q2",
+      "fiscal_year": 2027,
+      "fiscal_quarter": 2,
+      "period_type": "quarter",
+      "start": "2026-07-01",
+      "end": "2026-09-30",
+      "basis": "consolidated",
+      "accounting_standard": "Ind AS",
+      "restatement_status": "original",
+      "filed_at": "2026-10-28",
+      "source": {
+        "name": "SEC EDGAR Form 6-K, Exhibit 99.10 (Ind AS consolidated)",
+        "accession": "0001067491-26-000044",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000044/",
+        "exhibit_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000044/exv99w10.htm",
+        "exhibit_sha256": "68e807f44773dd807c3180092adf0b0684df6532a5093ad080c4b3844b945c1c",
+        "retrieved_at": "2026-12-04T06:50:18.874582+00:00",
+        "rights": "Public SEC filing record; SEC access is public. The company-authored exhibit content may carry its own terms; review before redistribution.",
+        "limitations": [
+          "SEC Form 6-K filing, not the NSE/BSE exchange filing; the exchange copy may differ or be published earlier",
+          "consolidated Ind AS statement; standalone results and segment detail are not included",
+          "figures are in INR crore as presented by the company; no rounding or currency conversion applied",
+          "reported figures include exceptional items where disclosed; no adjusted or pro-forma numbers are invented"
+        ]
+      },
+      "facts": {
+        "revenue_from_operations": {
+          "metric": "revenue_from_operations",
+          "value": 49244.0,
+          "unit": "INR crore",
+          "source_row": "Revenue from operations",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_income": {
+          "metric": "other_income",
+          "value": 848.0,
+          "unit": "INR crore",
+          "source_row": "Other income, net",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_income": {
+          "metric": "total_income",
+          "value": 50092.0,
+          "unit": "INR crore",
+          "source_row": "Total income",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "employee_benefit_expenses": {
+          "metric": "employee_benefit_expenses",
+          "value": 25483.0,
+          "unit": "INR crore",
+          "source_row": "Employee benefit expenses",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_technical_subcontractors": {
+          "metric": "cost_of_technical_subcontractors",
+          "value": 4393.0,
+          "unit": "INR crore",
+          "source_row": "Cost of technical sub-contractors",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "travel_expenses": {
+          "metric": "travel_expenses",
+          "value": 691.0,
+          "unit": "INR crore",
+          "source_row": "Travel expenses",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "cost_of_software_packages": {
+          "metric": "cost_of_software_packages",
+          "value": 4573.0,
+          "unit": "INR crore",
+          "source_row": "Cost of software packages and others",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "communication_expenses": {
+          "metric": "communication_expenses",
+          "value": 151.0,
+          "unit": "INR crore",
+          "source_row": "Communication expenses",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "consultancy_and_professional_charges": {
+          "metric": "consultancy_and_professional_charges",
+          "value": 677.0,
+          "unit": "INR crore",
+          "source_row": "Consultancy and professional charges",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "depreciation_and_amortization": {
+          "metric": "depreciation_and_amortization",
+          "value": 1359.0,
+          "unit": "INR crore",
+          "source_row": "Depreciation and amortization expenses",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "finance_cost": {
+          "metric": "finance_cost",
+          "value": 115.0,
+          "unit": "INR crore",
+          "source_row": "Finance cost",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "other_expenses": {
+          "metric": "other_expenses",
+          "value": 1587.0,
+          "unit": "INR crore",
+          "source_row": "Other expenses",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "total_expenses": {
+          "metric": "total_expenses",
+          "value": 39029.0,
+          "unit": "INR crore",
+          "source_row": "Total expenses",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_before_exceptional_item_and_tax": {
+          "metric": "profit_before_exceptional_item_and_tax",
+          "value": null,
+          "unit": "INR crore",
+          "source_row": "Profit before exceptional item and tax",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "MISSING_FUNDAMENTAL"
+          ],
+          "limitations": [
+            "row 'Profit before exceptional item and tax' was blank in the filing"
+          ]
+        },
+        "exceptional_item": {
+          "metric": "exceptional_item",
+          "value": null,
+          "unit": "INR crore",
+          "source_row": "Impact of Labour Codes",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "MISSING_FUNDAMENTAL"
+          ],
+          "limitations": [
+            "row 'Impact of Labour Codes' was blank in the filing"
+          ]
+        },
+        "profit_before_tax": {
+          "metric": "profit_before_tax",
+          "value": 11063.0,
+          "unit": "INR crore",
+          "source_row": "Profit before tax",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "current_tax": {
+          "metric": "current_tax",
+          "value": 3398.0,
+          "unit": "INR crore",
+          "source_row": "Current tax",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "deferred_tax": {
+          "metric": "deferred_tax",
+          "value": -173.0,
+          "unit": "INR crore",
+          "source_row": "Deferred tax",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "profit_for_period": {
+          "metric": "profit_for_period",
+          "value": 7838.0,
+          "unit": "INR crore",
+          "source_row": "Profit for the period",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "basic_eps": {
+          "metric": "basic_eps",
+          "value": 19.32,
+          "unit": "INR per share",
+          "source_row": "Basic ()",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        },
+        "diluted_eps": {
+          "metric": "diluted_eps",
+          "value": 19.3,
+          "unit": "INR per share",
+          "source_row": "Diluted ()",
+          "source_column": "Three months ended September 30, 2026",
+          "quality": [
+            "VALID"
+          ],
+          "limitations": []
+        }
+      },
+      "exceptional_item_note": null
+    }
+  ]
+}

@@ -23,7 +23,8 @@ If ports are taken: `make api API_PORT=8011` and
 curl localhost:8000/api/v1/health
 curl localhost:8000/api/v1/market/live/RELIANCE   # live overlay (may be 503)
 curl 'localhost:8000/api/v1/market/intraday?symbol=RELIANCE&interval=5m'
-make test                          # 170 tests, synthetic provider, temp data dir
+make check                         # lint + 195 tests + eval, all offline
+make test                          # tests only, synthetic provider, temp data dir
 make lint                          # ruff
 make eval                          # groundedness + refusal gates
 make quality                       # per-instrument validation -> artifacts/data_quality.json
@@ -58,6 +59,7 @@ Public deployments should terminate TLS at Caddy/ingress; see
 | `make actions` | real NSE corporate actions (splits/bonuses/dividends) | yes, NSE rows replaced, manual rows kept |
 | `make news` | permitted RSS feeds -> dedup -> entity link -> score | yes, canonical URL + similarity dedup |
 | `make regime` | refit and persist versioned HMM models | yes, new model id |
+| `SKEABERG_SEC_USER_AGENT="Name email" make fundamentals` | SEC 6-K exhibits -> reviewed `data/fundamentals/INFY.json` | yes, same accessions; review any value diff |
 | `SKEABERG_LIVE_PROVIDER=yfinance` | last trade + intraday overlay, fetched per request | n/a (no store) |
 | `SKEABERG_LIVE_PROVIDER=none` | disable live endpoints for an offline build | n/a |
 
@@ -78,8 +80,8 @@ make backup
 .venv/bin/python -m scripts.backup --restore artifacts/backups/skeaberg-YYYYmmdd-HHMMSS.tar.gz
 ```
 
-The archive contains `data/reference`, `data/models`, `data/processed/news`,
-`data/sample`, `config` and `artifacts`. Restore validates paths and refuses
+The archive contains `data/reference`, `data/models`, `data/fundamentals`,
+`data/processed/news`, `data/sample`, `config` and `artifacts`. Restore validates paths and refuses
 symlinks/hardlinks. Raw bars under `data/processed/bars` are re-fetchable; back
 them up separately if you need an offline exact copy.
 
@@ -133,7 +135,10 @@ dependencies.
    `SKEABERG_LIVE_PROVIDER=none` (or no network); it must return `503
    live_unavailable`. The page must show `live offline` and keep the EOD chart.
    It must never substitute a synthetic price.
-6. **Restore:** restore a backup into a scratch checkout and confirm
+6. **Corrupt fundamentals:** truncate `data/fundamentals/INFY.json` in a scratch
+   checkout; the Research view must show a validation error, not an empty
+   "no coverage" state, and the API must return `no_data` without a traceback.
+7. **Restore:** restore a backup into a scratch checkout and confirm
    `make quality` and `make eval` pass.
 
 ## Not yet automated

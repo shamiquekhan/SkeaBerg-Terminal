@@ -1,4 +1,4 @@
-.PHONY: install test lint eval api web streamlit data quality regime news demo actions backup finbert rescore cert mcp-config
+.PHONY: install test lint eval check api web streamlit data quality regime news demo actions backup finbert rescore cert mcp-config fundamentals
 
 install:
 	python3 -m venv .venv
@@ -13,10 +13,19 @@ lint:
 eval:
 	.venv/bin/python -m backend.agent.eval.runner
 
+# The merge gate. Offline, deterministic and identical to CI: lint the code,
+# run the tests against the synthetic provider, then the groundedness eval.
+check: lint test eval
+
 YEARS ?= 2
 
 data:
 	.venv/bin/python -m scripts.bootstrap_data --years $(YEARS)
+
+# Refresh the committed Infosys dataset from SEC EDGAR. Requires a descriptive
+# contact in SKEABERG_SEC_USER_AGENT, as SEC requires for automated access.
+fundamentals:
+	.venv/bin/python -m scripts.ingest_fundamentals_sec
 
 quality:
 	.venv/bin/python -m scripts.quality_report

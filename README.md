@@ -9,13 +9,38 @@ The design rule that everything else follows:
 > quality status and stated limitations. The agent cannot say anything the
 > terminal cannot prove.**
 
+## Maturity, in plain terms
+
+Skeaberg is a research-terminal prototype for a 54-instrument NSE universe, not
+a Bloomberg replacement. The boundary matters more than the feature list:
+
+- **Implemented:** NSE EOD history, corporate actions, technical and regime
+  analytics, portfolio risk, backtesting, evidence envelopes, cited memos, a
+  deterministic assistant, a single-company SEC fundamentals and cited-brief
+  slice, HTTP/MCP tool surfaces and the Streamlit dashboard.
+- **Partial:** Yahoo live overlay (unofficial and delayed), news ingestion and
+  sentiment (publisher rights, FinBERT non-commercial licence), fundamentals
+  coverage (one SEC-reporting company, one statement), single-user auth and
+  deployment hardening.
+- **Not built:** broad fundamentals and filings coverage (balance sheet, cash
+  flow, segments, estimates, ownership), screening, LLM research orchestration,
+  persistent workspaces, point-in-time index membership, multi-user identity/RBAC
+  and licensed public data redistribution.
+
+The 54-instrument master contains 50 NIFTY constituents and four indices; 53
+have NSE bars because SENSEX is a BSE index and is intentionally unavailable
+under the NSE provider.
+
 ## Status
 
-The vertical slice from `SKEABERG_TERMINAL_BUILD_GUIDE.md` §7 is built and passing,
-extended through the roadmap phases. This checkout runs on **real NSE end-of-day
-bhavcopy data** (2 years, 53 instruments) with the official NSE holiday calendar,
-plus a **live last-trade overlay** from Yahoo Finance. No mock data is shown in
-the running terminal; `synthetic` is used only by the test suite.
+The vertical slice from `SKEABERG_TERMINAL_BUILD_GUIDE.md` §7 is built and passing.
+The market, quant, news and memo phases are implemented. The first fundamentals
+slice is implemented for Infosys only, from SEC 6-K filings; broad Indian-market
+fundamentals, filings/document intelligence and LLM orchestration are not (see
+above). This checkout runs on **real NSE end-of-day bhavcopy data** (2 years, 53
+instruments with bars) with the official NSE holiday calendar, plus a **live
+last-trade overlay** from Yahoo Finance. No mock data is shown in the running
+terminal; `synthetic` is used only by the test suite.
 
 | Piece | State |
 |---|---|
@@ -25,7 +50,7 @@ the running terminal; `synthetic` is used only by the test suite.
 | Parquet + DuckDB bar store | done |
 | Tools + HTTP API | done |
 | MCP server (same tool catalog) | done |
-| Citation checker + 26-question eval (100% groundedness) | done |
+| Citation checker + 26-question baseline eval (100% on this fixed set) | done |
 | Corporate actions: split/bonus factors, raw + point-in-time adjusted series | done |
 | Technical indicators: SMA, RSI, MACD, ATR, Bollinger, momentum, volume z-score | done |
 | Live overlay: last trade + intraday, explicit freshness, no synthetic fallback | done |
@@ -35,7 +60,9 @@ the running terminal; `synthetic` is used only by the test suite.
 | Portfolio risk: weights, concentration, beta, VaR/CVaR, stress | done |
 | Backtest: first-party engine, next-open fills, costs, walk-forward | done |
 | Evidence fusion + cited research memo (Markdown + PDF export) | done |
-| UI: markets table, snapshot, backtest, regime, news, memo, risk panels + deep links | done |
+| Fundamentals: SEC 6-K Ind AS quarterly series + cited brief (INFY) | done (one company) |
+| UI: markets table, snapshot, backtest, regime, news, memo, risk panels, deep links | done (Next.js) |
+| UI: cited fundamentals Research view + Markdown/PDF downloads | done (Streamlit) |
 | Streamlit dashboard (`streamlit_app.py`) for Community Cloud | done |
 | Real NSE EOD bhavcopy (cash + index archive) + holiday calendar | done |
 | Real NSE corporate actions (splits/bonuses/dividends, point-in-time) | done |
@@ -77,6 +104,8 @@ http://localhost:3010/?view=risk
 
 Views: `markets` (the whole universe with batch quotes and a filter),
 `snapshot` (chart + live price), `backtest`, `regime`, `news`, `memo`, `risk`.
+The Streamlit deployment also has a **Research** view for the cited INFY brief:
+`http://localhost:8501/?view=research&symbol=INFY`.
 The command bar runs the same thing by typing — `RELIANCE live`,
 `RELIANCE backtest 2y`, `TCS memo`, `portfolio`, `markets` — and falls through to
 the assistant for anything that is not a command. The snapshot view refreshes the
@@ -105,6 +134,7 @@ idempotent. Points worth knowing:
 
 NSE's free archives are for research/personal use. Redisplaying them in a public
 product needs a licensed path — see guide §6.4. This repo does not grant that.
+The current status of every source is tracked in `docs/source-register.md`.
 
 ## Live quotes and intraday
 
@@ -259,6 +289,36 @@ template-generated from evidence records — every figure in it is cited, and
 `MIXED_EVIDENCE` / `INSUFFICIENT_DATA` are valid outcomes, not errors. The PDF is
 the same cited Markdown rendered by ReportLab; it adds no uncited prose.
 
+## Fundamentals and cited briefs
+
+The first company-research slice covers Infosys (`INFY`) from four SEC Form 6-K
+filings. Each filing contributes the reported quarter and its prior-year
+comparative, so the committed dataset has eight periods (FY25 Q3 to FY27 Q2),
+consolidated Ind AS, INR crore.
+
+```bash
+curl 'localhost:8000/api/v1/fundamentals/INFY?as_of=2026-12-04'
+curl 'localhost:8000/api/v1/fundamentals/INFY/brief?as_of=2026-12-04'
+curl -OJ 'localhost:8000/api/v1/fundamentals/INFY/brief/pdf'
+```
+
+Every fact carries the exhibit URL, filing accession, exhibit SHA-256, source
+row/column and filing date. Derived metrics carry their formula and inputs. A
+missing value is `null` with `MISSING_FUNDAMENTAL`; it is never zero. The brief is
+a deterministic template and every numeric claim carries an evidence id, so
+the citation checker validates it before it reaches a screen.
+
+Coverage is deliberately narrow: one company, one statement, no balance sheet,
+cash flow, segments, estimates or peer comparison. SEC access does not grant
+rights to every company-authored exhibit; see `docs/fundamentals.md`,
+`docs/source-register.md` and `docs/adr/0002-sec-filings-fundamentals.md`.
+
+Refresh with a real SEC contact:
+
+```bash
+SKEABERG_SEC_USER_AGENT="Your Name you@example.com" make fundamentals
+```
+
 ## Corporate actions and data quality
 
 Raw bars are the source of truth. Adjusted bars are derived, never stored.
@@ -354,14 +414,15 @@ make mcp-config   # prints a client config block
 
 Tools: `search_instruments`, `get_instrument`, `get_prices`, `get_quote`,
 `get_live_quote`, `get_intraday`, `get_quotes`, `get_data_quality`, `run_backtest`,
-`get_portfolio_risk`, `get_research_memo`, `get_news`, `get_news_sentiment`,
-`get_regime`. Every result carries `evidence_ids`, `provenance` and
-`limitations`.
+`get_portfolio_risk`, `get_research_memo`, `get_fundamentals`,
+`get_fundamental_brief`, `get_news`, `get_news_sentiment`, `get_regime`. Every
+result carries `evidence_ids`, `provenance` and `limitations`.
 
 ## Tests
 
 ```bash
-make test    # 170 tests, pinned to the synthetic provider
+make check   # lint + 195 tests + groundedness eval, all offline
+make test    # tests only, pinned to the synthetic provider
 make lint
 ```
 
@@ -369,9 +430,17 @@ Notable ones:
 
 - `test_provider_is_causal` — extending the end date cannot change existing bars.
 - `test_quote_is_point_in_time` — an `as_of` query never sees later data.
+- `test_point_in_time_excludes_a_period_before_its_filing` — fundamentals are
+  invisible until their SEC filing date.
+- `test_missing_fact_is_flagged_and_never_becomes_zero` — missing fundamentals do
+  not turn into zero.
+- `test_brief_claims_survive_the_citation_checker` — every numeric brief claim
+  resolves to evidence.
 - `test_hallucinated_number_is_rejected` — the citation checker fails an answer
   with an unsourced figure.
 - `test_store_roundtrip_through_duckdb` — Parquet write/read integrity.
+- `test_data_dir_is_isolated_from_the_checkout` — tests cannot write into real
+  `data/`.
 
 ## Vendored repos and REA
 
@@ -421,6 +490,7 @@ backend/
   evidence/     the envelope: provenance, deterministic ids
   data/         universe, providers, Parquet+DuckDB store
   features/     pure, causal feature functions
+  fundamentals/ SEC fundamentals models, metrics, store, service and cited brief
   services/     the single implementation of every market fact
   tools/        tool catalog -- API, MCP and agent all call this
   api/          FastAPI adapters (no business logic)
@@ -433,7 +503,18 @@ scripts/        data bootstrap
 
 ## Next
 
-The remaining work is operational rather than analytical: multi-worker/shared
-rate limiting (Redis or reverse proxy), scheduled data refresh with alerting,
-backup rotation, dependency scanning in CI, and a public demo video. Do not add a
-panel before the current ones are trustworthy.
+The first company-research workflow is now real for Infosys: a permitted filing
+source, a reporting-period and restatement model, a deterministic metric registry,
+a point-in-time service, a cited brief and the API/tool/Streamlit surfaces. The
+next step is not a generic chatbot. It is broader coverage under the same
+contract: more SEC-reporting companies, then a reviewed Indian filing source,
+then balance-sheet and cash-flow statements. Each new source and filing shape
+needs a source-register entry and parser tests before it is displayed.
+
+LLM synthesis stays disabled until every new company and field passes the same
+lineage, metric and citation gates. An orchestrator over incomplete or unlicensed
+data would only make the gaps harder to see.
+
+Operational work still matters — shared rate limiting, scheduled refresh,
+dependency scanning and a durable store — but it is not the product bottleneck.
+See `docs/source-register.md` for the current source-rights status.

@@ -17,6 +17,7 @@ backend/agent/ ────────┘            │
                          backend/portfolio/risk.py
                          backend/backtest/engine.py
                          backend/research/memo.py
+                         backend/fundamentals/service.py
                                     │
                                     ▼
         backend/data (providers, Parquet+DuckDB, validation, actions)
@@ -45,6 +46,7 @@ simultaneously.
 | `backend/signals` | rule-based fusion and disagreement states | collapse evidence into one score |
 | `backend/portfolio` | holdings parsing, risk metrics, stress scenarios | claim a risk number without assumptions |
 | `backend/backtest` | next-open fills, costs, walk-forward | fill at the signal close |
+| `backend/fundamentals` | point-in-time filing periods, metric registry, statement facts, cited brief | invent a value, mix bases, or let a model write the narrative |
 | `backend/agent` | structured claims, citation checker, refusal rules | generate free prose or advice |
 | `backend/api` | parse/serialise, API-key auth, rate limit, JSONL audit middleware, PDF response | contain business logic |
 | `backend/mcp_server` | JSON-RPC over stdio over the same catalog | duplicate tool behaviour |
@@ -60,9 +62,13 @@ simultaneously.
 3. `scripts/ingest_news.py` ingests permitted RSS feeds into JSONL; dedup and
    entity linking happen before scoring.
 4. `scripts/fit_regime.py` fits and persists versioned HMM models.
-5. Requests read bars/actions/models through services; adjusted bars are derived
-   at read time and never stored.
-6. `GET /api/v1/market/live/{symbol}` (and the `get_live_quote` tool) calls the
+5. `scripts/ingest_fundamentals_sec.py` fetches four Infosys Form 6-K exhibits,
+   verifies the table shape and writes `data/fundamentals/INFY.json` with the
+   exhibit hash, row/column locators and filing dates. The parser refuses to
+   guess; the committed JSON is the runtime source.
+6. Requests read bars/actions/models/fundamentals through services; adjusted bars
+   are derived at read time and never stored.
+7. `GET /api/v1/market/live/{symbol}` (and the `get_live_quote` tool) calls the
    separate live overlay (`yfinance` by default, or a deployed
    Indian-Stock-Market-API worker). `GET /api/v1/market/intraday` is derived and
    never stored. A live failure is an explicit `503 live_unavailable`, never a

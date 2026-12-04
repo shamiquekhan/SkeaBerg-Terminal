@@ -187,6 +187,35 @@ def _memo(svc: MarketService, args: dict[str, Any]) -> dict:
     return envelope(memo)
 
 
+def _evidence_envelope(primary, evidence: list) -> dict:
+    return {
+        "ok": True,
+        "data": primary.data,
+        "evidence": [item.model_dump(mode="json") for item in evidence],
+        "evidence_ids": [item.id for item in evidence],
+    }
+
+
+def _fundamentals(svc: MarketService, args: dict[str, Any]) -> dict:
+    from backend.fundamentals.service import FundamentalsService
+
+    as_of = _parse_date(args.get("as_of"), date.today()) if args.get("as_of") else None
+    series, periods = FundamentalsService(market=svc).series(
+        str(args["symbol"]), as_of=as_of
+    )
+    return _evidence_envelope(series, [series, *periods])
+
+
+def _fundamental_brief(svc: MarketService, args: dict[str, Any]) -> dict:
+    from backend.fundamentals.service import FundamentalsService
+
+    as_of = _parse_date(args.get("as_of"), date.today()) if args.get("as_of") else None
+    brief, evidence = FundamentalsService(market=svc).brief(
+        str(args["symbol"]), as_of=as_of
+    )
+    return _evidence_envelope(brief, evidence)
+
+
 def _news(svc: MarketService, args: dict[str, Any]) -> dict:
     from backend.sentiment.service import NewsService
 
@@ -426,6 +455,43 @@ TOOLS: list[dict[str, Any]] = [
             "required": ["symbol"],
         },
         "handler": _memo,
+    },
+    {
+        "name": "get_fundamentals",
+        "description": (
+            "Reported quarterly fundamentals from a traceable filing dataset, with "
+            "period, basis, units, filing date, source row/column and derived metrics. "
+            "Currently covers Infosys (INFY) from SEC 6-K Ind AS consolidated filings."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "symbol": {"type": "string"},
+                "as_of": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD knowledge cut-off; only periods filed on or before this date are returned",
+                },
+            },
+            "required": ["symbol"],
+        },
+        "handler": _fundamentals,
+    },
+    {
+        "name": "get_fundamental_brief",
+        "description": (
+            "Deterministic, cited company brief built from reported fundamentals plus "
+            "optional point-in-time market context. Every numeric claim carries an "
+            "evidence id. Currently covers Infosys (INFY)."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "symbol": {"type": "string"},
+                "as_of": {"type": "string", "description": "YYYY-MM-DD knowledge cut-off"},
+            },
+            "required": ["symbol"],
+        },
+        "handler": _fundamental_brief,
     },
     {
         "name": "get_news",

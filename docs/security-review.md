@@ -8,6 +8,7 @@ This is a review of what exists, not a claim of production readiness.
 | Asset | Threat | Current control |
 |---|---|---|
 | NSE/free-source data | redistribution | labelled as research/personal use; no public resale path; licences in README |
+| SEC 6-K fundamentals | company-authored exhibit reuse | INFY only, research/personal use; source record carries rights review note; no public-redisplay claim |
 | `.env` / provider keys | secret leakage | `.env` is git-ignored; only `.env.example` is committed |
 | Portfolio uploads | malformed/hostile CSV | strict parser: required columns, numeric quantity, positive quantity, known instrument |
 | News article text | prompt injection | agent never executes article text; only structured fields are used |
@@ -34,6 +35,8 @@ This is a review of what exists, not a claim of production readiness.
   tracebacks.
 - Deterministic evidence ids and a citation checker that rejects uncited claims
   and untraceable numbers.
+- Fundamentals symbols are validated against a path-safe pattern before a dataset
+  filename is built; a path-like symbol is an explicit unavailable error.
 - News dedup by canonical URL and title similarity; publisher, URL, published and
   fetched timestamps retained.
 - Live overlay is labelled unofficial, carries a source timestamp and an explicit
@@ -57,6 +60,8 @@ This is a review of what exists, not a claim of production readiness.
       SLA; no cache/rate-limit budget is enforced around them.
 - [ ] No formal privacy review (news URLs and portfolio holdings are user data).
 - [ ] No licensed-data path for public redisplay of NSE prices (guide §6.4).
+- [ ] No reviewed terms for public display of company-authored SEC exhibit
+      content; the source register treats it as research/personal use only.
 
 ## Operating notes
 

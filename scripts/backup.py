@@ -1,9 +1,10 @@
 """Create and restore a reproducible local backup.
 
 The local terminal's state is: reference data (holidays, corporate actions),
-versioned regime models, scored news, and the bar store. Raw NSE archives are
-excluded by default because they are re-fetchable; include them with
-``--include-raw`` when a network-free restore matters.
+versioned regime models, scored news, the committed fundamentals dataset and the
+bar store. Raw NSE archives are excluded by default because they are
+re-fetchable; include them with ``--include-raw`` when a network-free restore
+matters.
 
 Archives are plain ``tar.gz`` files so they can be inspected without this script.
 Restore validates every member path and refuses symlinks/hardlinks, so a hostile
@@ -21,6 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TARGETS = (
     "data/reference",
     "data/models",
+    "data/fundamentals",
     "data/processed/news",
     "data/sample",
     "config",
